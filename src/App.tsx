@@ -3,6 +3,7 @@ import type { Analysis, Phase, Provider, UploadedDoc, UserContext } from "./type
 import { DEFAULT_MODELS, describeError, runAnalysis } from "./lib/providers";
 import { DEMO_ANALYSIS } from "./lib/demo";
 import { Results } from "./components/Results";
+import { Doodles } from "./components/Doodles";
 
 const KEY_STORAGE = "trajectory.key";
 const MAX_TOTAL_BYTES = 24 * 1024 * 1024; // stay under the 32MB request cap after base64 overhead
@@ -103,10 +104,11 @@ export default function App() {
 
   return (
     <div className="app">
+      <Doodles />
       <header>
         <h1 className="wordmark">Trajectory</h1>
         <p className="tagline">
-          Upload your financial documents. See where you'll be in 10 years.
+          Greetings, fellow ambitionists! This is a BYOK app. Meaning, you bring your own API key for the AI provider of your choice. It stores your key on your browser(I don't have access to it) and sends your documents directly to the AI provider(I don't have access to them either! Nuts!). Help it make sense of your financial situation by providing it as much information as possible. Although, this no way constitutes financial advice, it is an educational tool to help you understand your financial situation better. By using this app, you pinky promise that you will not hold me responsible for any financial decisions you make based on the analysis provided by this app. I am not a financial advisor, and the information provided is for educational purposes only. 
         </p>
       </header>
 
@@ -114,7 +116,7 @@ export default function App() {
         <h2>1 · Your API key</h2>
         <p className="hint">
           Bring your own key. It stays in this browser and requests go directly to{" "}
-          {provider === "anthropic" ? "Anthropic" : "OpenAI"} — no server in between.
+          {provider === "anthropic" ? "Anthropic" : "OpenAI"}, no server in between.
         </p>
         <div className="provider-row" role="radiogroup" aria-label="Provider">
           <button
